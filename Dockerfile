@@ -6,7 +6,7 @@ FROM node:22-alpine
 WORKDIR /app
 
 # Install dependencies first so the layer is cached across code changes.
-COPY package.json package-lock.json ./
+COPY package*.json ./
 RUN npm ci
 
 # Copy the source and build the production bundle.
