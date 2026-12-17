@@ -14,8 +14,7 @@ services:
           property: connectionString
       - key: NODE_ENV
         value: production
-    # Runs before each deploy: creates the tables if they do not exist yet.
-    preDeployCommand: npx drizzle-kit push --force
+   
 
 databases:
   - name: synthx-db
