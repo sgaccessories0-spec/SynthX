@@ -23,4 +23,4 @@ EXPOSE 3000
 # Creates/updates the database schema (idempotent), then serves the app.
 # If the database is not reachable yet the container exits and the platform
 # restarts it until the database is up.
-CMD ["sh", "-c", "npx drizzle-kit push --force && npm start"]
+CMD ["sh", "-c", "for i in $(seq 1 10); do npx drizzle-kit push --force && break; echo \"Database not ready yet, retrying ($i/10)...\"; sleep 3; done; npm start"]
