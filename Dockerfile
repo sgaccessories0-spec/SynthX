@@ -7,7 +7,7 @@ WORKDIR /app
 
 # Install dependencies first so the layer is cached across code changes.
 COPY package*.json ./
-RUN npm ci
+RUN npm install
 
 # Copy the source and build the production bundle.
 # .env is excluded by .dockerignore, so give the build a harmless placeholder —
